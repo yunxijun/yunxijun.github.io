@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 112" fill="#293d39">
+  <path id="swift" d="M2 3Q12 3 18 11C23 6 27 3 37 .8 29 4 22 10 21 13L19 14 20.2 16 17 14 14.5 15 16 12Q12 6 2 3Z"/>
+  <path d="M43 33Q57 35 61 41 72 37 82 40 67 40 62 45L59 45 58 47 57 43Q52 37 43 33M108 18 Q119 12 126 19 133 12 143 12 130 16 128 22L125 22 123 24 123 20Q117 15 108 18Z"/>
+  <use href="#swift" transform="translate(11 66) scale(.64) rotate(-10)" opacity=".85"/>
+  <use href="#swift" transform="translate(80 88) scale(.45) rotate(18)" opacity=".66"/>
+  <use href="#swift" transform="translate(155 55) scale(.55) rotate(6)" opacity=".86"/>
+  <use href="#swift" transform="translate(177 38) scale(.34) rotate(-12)" opacity=".6"/>
+</svg>
