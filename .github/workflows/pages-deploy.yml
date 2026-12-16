@@ -28,7 +28,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
           # submodules: true
@@ -37,12 +37,12 @@ jobs:
 
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v3
+        uses: actions/configure-pages@v5
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3   # reads from a '.ruby-version' or '.tools-version' file if 'ruby-version' is omitted
+          ruby-version: '3.3'
           bundler-cache: true
 
       - name: Build site
@@ -54,8 +54,28 @@ jobs:
         run: |
           bundle exec htmlproofer _site --disable-external --check-html --allow_hash_href
 
+      # Keep the generated Next.js files out of Jekyll and preserve _next and __next.*.
+      - name: Check out the wallpaper site
+        uses: actions/checkout@v6
+        with:
+          ref: shizhan
+          path: _wallpaper
+          persist-credentials: false
+
+      - name: Include the wallpaper site at /shizhan/
+        env:
+          DEST: _site${{ steps.pages.outputs.base_path }}/shizhan
+        run: |
+          mkdir -p "$DEST"
+          git -C _wallpaper archive HEAD | tar -x -C "$DEST"
+          test -s "$DEST/index.html"
+          test -s "$DEST/create/index.html"
+          test -s "$DEST/previews/wenxue.webp"
+          test -s "$DEST/bg/museum-plum-bird/full.webp"
+          test -d "$DEST/_next/static"
+
       - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v1
+        uses: actions/upload-pages-artifact@v4
         with:
           path: "_site${{ steps.pages.outputs.base_path }}"
 
@@ -68,4 +88,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v1
+        uses: actions/deploy-pages@v4
