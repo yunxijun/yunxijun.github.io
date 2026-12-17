@@ -58,13 +58,14 @@ jobs:
       - name: Check out the wallpaper site
         uses: actions/checkout@v6
         with:
-          ref: shizhan
+          ref: shijian
           path: _wallpaper
           persist-credentials: false
 
-      - name: Include the wallpaper site at /shizhan/
+      - name: Include the wallpaper site at /shijian/
         env:
-          DEST: _site${{ steps.pages.outputs.base_path }}/shizhan
+          DEST: _site${{ steps.pages.outputs.base_path }}/shijian
+          LEGACY: _site${{ steps.pages.outputs.base_path }}/shizhan
         run: |
           mkdir -p "$DEST"
           git -C _wallpaper archive HEAD | tar -x -C "$DEST"
@@ -73,6 +74,12 @@ jobs:
           test -s "$DEST/previews/wenxue.webp"
           test -s "$DEST/bg/museum-plum-bird/full.webp"
           test -d "$DEST/_next/static"
+          grep -q '/shijian/_next/' "$DEST/index.html"
+          grep -q '/shijian/_next/' "$DEST/create/index.html"
+          # Keep older gallery and editor links, including encoded designs in the URL.
+          mkdir -p "$LEGACY/create"
+          cp _wallpaper-alias/index.html "$LEGACY/index.html"
+          cp _wallpaper-alias/create/index.html "$LEGACY/create/index.html"
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v4
